@@ -1,0 +1,28 @@
+name: Docker Build Test on Self-Hosted Runner
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Docker (if needed)
+        run: |
+          echo "Docker version:"
+          docker --version
+
+      - name: Build Docker image
+        run: |
+          echo "Building Docker image..."
+          docker build -t my-test-image:latest .
+
+      - name: List Docker images
+        run: |
+          echo "Listing Docker images on runner:"
+          docker images
