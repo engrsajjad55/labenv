@@ -1,0 +1,28 @@
+name: Test System Info on Self-Hosted Runner
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  system-info:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Show system info
+        run: |
+          echo "=============================="
+          echo "Hello from self-hosted runner!"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "OS Info: $(uname -a)"
+          echo "Current Directory: $(pwd)"
+          echo "=============================="
+
+      - name: List files in repo
+        run: |
+          echo "Listing repository files:"
+          ls -l
